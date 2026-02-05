@@ -10,6 +10,10 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.982.0",
+    "@aws-sdk/client-dynamodb": "^3.983.0",
+    "@aws-sdk/lib-dynamodb": "^3.983.0",
+    "ksuid": "^3.0.0",
     "reflect-metadata": "^0.2.2",
     "zod": "^4.3.6"
   }

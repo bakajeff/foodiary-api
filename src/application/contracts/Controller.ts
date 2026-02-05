@@ -1,14 +1,14 @@
 import { getSchema } from "@kernel/decorators/Schema";
 
-export abstract class Controller<TBody = unknown> {
+export abstract class Controller<TBody = undefined> {
   protected abstract handle(
-    request: Controller.Request<TBody>,
+    request: Controller.Request,
   ): Promise<Controller.Response<TBody>>;
 
   public execute(
     request: Controller.Request,
   ): Promise<Controller.Response<TBody>> {
-    const body = this.validateBody(request.body) as TBody;
+    const body = this.validateBody(request.body);
 
     return this.handle({
       ...request,
