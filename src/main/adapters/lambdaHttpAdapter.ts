@@ -4,20 +4,33 @@ import { ErrorCode } from "@application/errors/ErrorCode";
 import { HttpError } from "@application/errors/http/HttpError";
 import { lambdaBodyParser } from "@main/utils/lambdaBodyParser";
 import { lambdaErrorResponse } from "@main/utils/lambdaErrorResponse";
-import { APIGatewayProxyEventV2 } from "aws-lambda";
+import {
+  APIGatewayProxyEventV2,
+  APIGatewayProxyEventV2WithJWTAuthorizer,
+  APIGatewayProxyResultV2,
+} from "aws-lambda";
 import { ZodError } from "zod";
 
-export function lambdaHttpAdapter(controller: Controller) {
-  return async function handler(event: APIGatewayProxyEventV2) {
+type Event = APIGatewayProxyEventV2 | APIGatewayProxyEventV2WithJWTAuthorizer;
+
+export function lambdaHttpAdapter(controller: Controller<any, unknown>) {
+  return async function handler(
+    event: Event,
+  ): Promise<APIGatewayProxyResultV2> {
     try {
       const body = lambdaBodyParser(event.body);
       const params = event.pathParameters ?? {};
       const queryParams = event.queryStringParameters ?? {};
+      const accountId =
+        "authorizer" in event.requestContext
+          ? (event.requestContext.authorizer.jwt.claims.internalId as string)
+          : null;
 
       const response = await controller.execute({
         body,
         params,
         queryParams,
+        accountId,
       });
 
       return {
