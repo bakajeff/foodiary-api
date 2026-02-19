@@ -7,7 +7,7 @@ import {
 import { dynamoClient } from "@infra/clients/dynamoClient";
 import { Injectable } from "@kernel/decorators/Injectable";
 import { AppConfig } from "@shared/config/AppConfig";
-import { ProfileItem } from "../item/ProfileItem";
+import { ProfileItem } from "../items/ProfileItem";
 
 @Injectable()
 export class ProfileRepository {

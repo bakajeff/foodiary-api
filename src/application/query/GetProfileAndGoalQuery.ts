@@ -2,9 +2,9 @@ import { Profile } from "@application/entities/Profile";
 import { ResourceNotFound } from "@application/errors/application/ResourceNotFound";
 import { QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { dynamoClient } from "@infra/clients/dynamoClient";
-import { AccountItem } from "@infra/database/dynamo/item/AccountItem";
-import { GoalItem } from "@infra/database/dynamo/item/GoalItem";
-import { ProfileItem } from "@infra/database/dynamo/item/ProfileItem";
+import { AccountItem } from "@infra/database/dynamo/items/AccountItem";
+import { GoalItem } from "@infra/database/dynamo/items/GoalItem";
+import { ProfileItem } from "@infra/database/dynamo/items/ProfileItem";
 import { Injectable } from "@kernel/decorators/Injectable";
 import { AppConfig } from "@shared/config/AppConfig";
 

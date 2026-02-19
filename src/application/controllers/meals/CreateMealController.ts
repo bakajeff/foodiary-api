@@ -1,5 +1,5 @@
 import { Controller } from "@application/contracts/Controller";
-import { CreateMealUseCase } from "@application/usecase/meals/CreateMealUseCase";
+import { CreateMealUseCase } from "@application/usecases/meals/CreateMealUseCase";
 import { Injectable } from "@kernel/decorators/Injectable";
 import { Schema } from "@kernel/decorators/Schema";
 import { CreateMealBody, createMealSchema } from "./schemas/createMealSchema";

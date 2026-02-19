@@ -3,8 +3,8 @@ import { Schema } from "@kernel/decorators/Schema";
 import {
   RefreshTokenBody,
   refreshTokenSchema,
-} from "./schema/refreshTokenSchema";
-import { RefreshTokenUseCase } from "@application/usecase/auth/RefreshTokenUseCase";
+} from "./schemas/refreshTokenSchema";
+import { RefreshTokenUseCase } from "@application/usecases/auth/RefreshTokenUseCase";
 import { Injectable } from "@kernel/decorators/Injectable";
 
 @Injectable()

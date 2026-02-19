@@ -1,7 +1,7 @@
 import { Meal } from "@application/entities/Meal";
 import { QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { dynamoClient } from "@infra/clients/dynamoClient";
-import { MealItem } from "@infra/database/dynamo/item/MealItem";
+import { MealItem } from "@infra/database/dynamo/items/MealItem";
 import { Injectable } from "@kernel/decorators/Injectable";
 import { AppConfig } from "@shared/config/AppConfig";
 

@@ -3,8 +3,8 @@ import { Schema } from "@kernel/decorators/Schema";
 import {
   ConfirmForgotPasswordBody,
   confirmForgotPasswordSchema,
-} from "./schema/confirmForgotPasswordSchema";
-import { ConfirmForgotPasswordUseCase } from "@application/usecase/auth/ConfirmForgotPasswordUseCase";
+} from "./schemas/confirmForgotPasswordSchema";
+import { ConfirmForgotPasswordUseCase } from "@application/usecases/auth/ConfirmForgotPasswordUseCase";
 import { Injectable } from "@kernel/decorators/Injectable";
 
 @Injectable()

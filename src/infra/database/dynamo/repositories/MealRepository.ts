@@ -1,7 +1,7 @@
 import { Meal } from "@application/entities/Meal";
 import { PutCommand, PutCommandInput } from "@aws-sdk/lib-dynamodb";
 import { dynamoClient } from "@infra/clients/dynamoClient";
-import { MealItem } from "../item/MealItem";
+import { MealItem } from "../items/MealItem";
 import { Injectable } from "@kernel/decorators/Injectable";
 import { AppConfig } from "@shared/config/AppConfig";
 
