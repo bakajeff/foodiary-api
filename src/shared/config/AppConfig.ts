@@ -8,6 +8,8 @@ export class AppConfig {
 
   readonly storage: AppConfig.Storage;
 
+  readonly cdns: AppConfig.CDNs;
+
   constructor() {
     this.auth = {
       cognito: {
@@ -29,6 +31,10 @@ export class AppConfig {
 
     this.storage = {
       mealsBucket: env.MEALS_BUCKET,
+    };
+
+    this.cdns = {
+      mealsCDN: env.MEALS_CDN_DOMAIN_NAME,
     };
   }
 }
@@ -54,5 +60,9 @@ export namespace AppConfig {
 
   export type Storage = {
     mealsBucket: string;
+  };
+
+  export type CDNs = {
+    mealsCDN: string;
   };
 }
