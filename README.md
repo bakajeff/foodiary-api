@@ -38,7 +38,7 @@ The application processes meal inputs through an intelligent pipeline that ident
 1. **Clone the repository:**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/bakajeff/foodiary-api.git
    cd foodiary
    ```
 
